@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLC</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body><main>
+<div class="kicker">Gestion Locale Du Chevreuil</div>
+<div id="invitation" hidden>
+  <h1>Tu es invité dans un groupe GLC</h1>
+  <p>Code du groupe :</p>
+  <p class="code" id="code"></p>
+  <ol>
+    <li>Installe l'app GLC (bientôt sur Apple et Android).</li>
+    <li>Crée ton compte et inscris ton territoire.</li>
+    <li>Onglet Groupes → <strong>J'ai un code d'invitation</strong>, puis tape ce code.</li>
+  </ol>
+  <p class="discret">Il faut GLC Pro pour joindre un groupe.</p>
+</div>
+<div id="introuvable">
+  <h1>Page introuvable</h1>
+  <p><a href="/">Retour à l'accueil</a></p>
+</div>
+<script>
+  var m = location.pathname.match(/^\/g\/([A-Za-z0-9]{6})\/?$/);
+  if (m) {
+    document.getElementById("code").textContent = m[1].toUpperCase();
+    document.getElementById("invitation").hidden = false;
+    document.getElementById("introuvable").hidden = true;
+    document.title = "Invitation · GLC";
+  }
+</script>
+</main></body>
+</html>

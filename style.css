@@ -1,0 +1,21 @@
+:root { --fond:#12140F; --surface:#1C201A; --texte:#F2EFE6; --discret:#B5B3A7; --orange:#F28C28; --ligne:#343A31; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-wrap: break-word; margin:0; background:var(--fond); color:var(--texte); font:17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+header { display:flex; align-items:center; gap:12px; margin-bottom: 8px; }
+header a { color: var(--texte); text-decoration: none; font-weight: 800; letter-spacing: .5px; }
+.kicker { color: var(--orange); font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 4px; }
+h2 { font-size: 21px; margin: 34px 0 6px; }
+h3 { font-size: 17px; margin: 20px 0 4px; }
+p, li { color: var(--texte); }
+.discret, small { color: var(--discret); }
+a { color: var(--orange); }
+.carte { background: var(--surface); border: 1px solid var(--ligne); border-radius: 14px; padding: 16px 18px; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; overflow-wrap: anywhere; }
+th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--ligne); }
+th { color: var(--discret); font-weight: 600; }
+nav.pied { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--ligne); font-size: 14px; color: var(--discret); }
+nav.pied a { margin-right: 14px; }
+.code { font: 800 44px/1 ui-monospace, Menlo, monospace; letter-spacing: 6px; color: var(--orange); }
