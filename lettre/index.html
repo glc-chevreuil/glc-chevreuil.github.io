@@ -55,7 +55,7 @@ p { margin: 0 0 9px; }
 
   <p>Bonjour,</p>
   <p>Avec quelques chasseurs et propriétaires du secteur, on a formé le groupe <strong>« <span class="groupe"></span> »</strong> pour <strong>gérer ensemble le chevreuil de notre secteur</strong> : laisser grandir les jeunes mâles, récolter des femelles quand c'est utile et partager ce qu'on observe.</p>
-  <p>Plus il y a de terres voisines qui embarquent, plus ça donne des résultats. C'est pourquoi je vous écris.</p>
+  <p>Plus il y a de terres voisines qui embarquent, plus ça donne des résultats. C'est pourquoi je vous écris<span id="lots"></span>.</p>
 
   <h2>Comment ça marche</h2>
   <ul>
@@ -101,7 +101,7 @@ p { margin: 0 0 9px; }
     document.getElementById('erreur').hidden = false;
     return;
   }
-  var signataire = champ('n', 60), ville = champ('v', 40), contact = champ('t', 80);
+  var signataire = champ('n', 60), ville = champ('v', 40), contact = champ('t', 80), lots = champ('l', 120);
   var lien = 'https://glc-chevreuil.github.io/g/' + code;
   var d = new Date();
   var date = (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + MOIS[d.getMonth()] + ' ' + d.getFullYear();
@@ -112,6 +112,10 @@ p { margin: 0 0 9px; }
   document.getElementById('lien').textContent = lien;
   document.getElementById('lieu').textContent = (ville ? ville + ', ' : '') + 'le ' + date;
   document.getElementById('signataire').textContent = signataire;
+  if (lots) {
+    var plusieurs = lots.indexOf(',') >= 0;
+    document.getElementById('lots').textContent = ' au sujet de votre terre (' + (plusieurs ? 'lots ' : 'lot ') + lots.replace(/(\d) (?=\d)/g, '$1\u00a0') + ')';
+  }
   if (contact) {
     document.getElementById('contactTexte').textContent = contact;
     document.getElementById('contact').hidden = false;
